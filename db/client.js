@@ -1,3 +1,7 @@
 import pg from "pg";
-const db = new pg.Client(process.env.DATABASE_URL);
-export default db;
+
+const client = new pg.Client({
+  connectionString: process.env.DATABASE_URL || "postgres://localhost/jukebox",
+});
+
+export default client;
